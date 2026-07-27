@@ -1,0 +1,346 @@
+---
+import Layout from '../layouts/Layout.astro';
+import Footer from '../components/Footer.astro';
+
+// Product structured data for SEO
+const pricingSchema = {
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "Grov",
+  "applicationCategory": "DeveloperApplication",
+  "operatingSystem": "macOS, Windows, Linux",
+  "description": "Collective AI memory for engineering teams. Captures reasoning from Claude Code sessions and injects context into future sessions.",
+  "url": "https://grov.dev",
+  "offers": [
+    {
+      "@type": "Offer",
+      "name": "Free",
+      "price": "0",
+      "priceCurrency": "USD",
+      "description": "Up to 2 users, 150 injections/month, requires own API key"
+    },
+    {
+      "@type": "Offer",
+      "name": "Pro",
+      "price": "5",
+      "priceCurrency": "USD",
+      "priceSpecification": {
+        "@type": "UnitPriceSpecification",
+        "price": "5",
+        "priceCurrency": "USD",
+        "unitText": "seat/month"
+      },
+      "description": "500 injections/seat/month, API included, cloud sync"
+    },
+    {
+      "@type": "Offer",
+      "name": "Team",
+      "price": "10",
+      "priceCurrency": "USD",
+      "priceSpecification": {
+        "@type": "UnitPriceSpecification",
+        "price": "10",
+        "priceCurrency": "USD",
+        "unitText": "seat/month"
+      },
+      "description": "1,000 injections/seat/month, advanced analytics, priority support"
+    }
+  ]
+};
+---
+
+<Layout
+  title="Pricing - Free AI Memory for Dev Teams | Grov"
+  description="Simple, transparent pricing for AI memory. Start free with 150 injections/month. Pro from $5/seat. No credit card required."
+>
+  <!-- Pricing structured data for rich results -->
+  <script type="application/ld+json" set:html={JSON.stringify(pricingSchema)} />
+  <main class="pt-24 pb-16 px-6">
+    <div class="max-w-6xl mx-auto">
+
+      <!-- Header -->
+      <div class="text-center mb-16">
+        <div class="inline-flex items-center gap-2 px-3 py-1.5 bg-grov-accent-bg border border-grov-accent/20 rounded-full mb-6">
+          <span class="font-mono text-xs text-grov-accent">Simple Pricing</span>
+        </div>
+        <h1 class="text-section text-grov-text mb-4" style="font-family: var(--font-display);">
+          Start free. Scale when ready.
+        </h1>
+        <p class="text-body-lg text-grov-text-secondary max-w-xl mx-auto">
+          No credit card required. No hidden fees. Just AI memory that works.
+        </p>
+      </div>
+
+      <!-- Billing Toggle -->
+      <div class="flex justify-center items-center gap-4 mb-12">
+        <span class="text-sm text-grov-text-secondary" id="monthly-label">Monthly</span>
+        <button 
+          id="billing-toggle" 
+          class="relative w-14 h-7 bg-grov-surface border border-grov-border rounded-full transition-colors"
+          aria-label="Toggle annual billing"
+        >
+          <span id="toggle-dot" class="absolute top-1 left-1 w-5 h-5 bg-grov-text-muted rounded-full transition-all"></span>
+        </button>
+        <span class="text-sm text-grov-text-secondary" id="annual-label">Annual</span>
+      </div>
+
+      <!-- Pricing Cards Grid -->
+      <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4 lg:gap-5 mb-16">
+
+        <!-- Free Tier -->
+        <div class="card p-6 flex flex-col">
+          <div class="font-mono text-xs text-grov-text-muted uppercase tracking-wide mb-3">
+            Free
+          </div>
+          <div class="flex items-baseline gap-2 mb-1">
+            <span class="text-3xl font-bold text-grov-text">$0</span>
+            <span class="text-grov-text-muted text-sm">/month</span>
+          </div>
+          <p class="text-xs text-grov-text-secondary mb-6">
+            Up to 2 users
+          </p>
+
+          <!-- Features -->
+          <ul class="space-y-3 mb-6 flex-1 text-sm">
+            <li class="flex items-start gap-2 text-grov-text-secondary">
+              <svg class="w-4 h-4 text-grov-accent flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+              </svg>
+              150 injections/month
+            </li>
+            <li class="flex items-start gap-2 text-grov-text-secondary">
+              <svg class="w-4 h-4 text-grov-accent flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+              </svg>
+              Shared team context
+            </li>
+            <li class="flex items-start gap-2 text-grov-text-secondary">
+              <svg class="w-4 h-4 text-grov-accent flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+              </svg>
+              Community support
+            </li>
+            <li class="flex items-start gap-2 text-grov-text-muted">
+              <svg class="w-4 h-4 text-grov-text-muted flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+              Requires own API key
+            </li>
+          </ul>
+
+          <a href="https://app.grov.dev/login" class="btn-secondary w-full text-center text-sm py-2">
+            Get Started Free
+          </a>
+        </div>
+
+        <!-- Pro Tier -->
+        <div class="card p-6 flex flex-col">
+          <div class="font-mono text-xs text-grov-text-muted uppercase tracking-wide mb-3">
+            Pro
+          </div>
+          <div class="flex items-baseline gap-2 mb-1">
+            <span class="text-3xl font-bold text-grov-text price-monthly">$5</span>
+            <span class="text-3xl font-bold text-grov-text price-annual hidden">$4</span>
+            <span class="text-grov-text-muted text-sm">/seat/month</span>
+          </div>
+          <p class="text-xs text-grov-text-secondary mb-6">
+            500 injections/seat/month
+          </p>
+
+          <!-- Features -->
+          <ul class="space-y-3 mb-6 flex-1 text-sm">
+            <li class="flex items-start gap-2 text-grov-text-secondary">
+              <svg class="w-4 h-4 text-grov-accent flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+              </svg>
+              Everything in Free
+            </li>
+            <li class="flex items-start gap-2 font-medium text-grov-accent">
+              <svg class="w-4 h-4 text-grov-accent flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+              API included
+            </li>
+            <li class="flex items-start gap-2 text-grov-text-secondary">
+              <svg class="w-4 h-4 text-grov-accent flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+              </svg>
+              Cloud sync & backup
+            </li>
+            <li class="flex items-start gap-2 text-grov-text-secondary">
+              <svg class="w-4 h-4 text-grov-accent flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+              </svg>
+              Email support
+            </li>
+          </ul>
+
+          <a href="https://app.grov.dev/login?plan=pro" class="btn-secondary w-full text-center text-sm py-2">
+            Start Trial
+          </a>
+        </div>
+
+        <!-- Team Tier (Highlighted) -->
+        <div class="card card-highlight p-6 relative flex flex-col">
+          <!-- Popular badge -->
+          <div class="absolute -top-3 left-1/2 -translate-x-1/2">
+            <span class="px-3 py-1 bg-grov-accent text-grov-black text-xs font-mono font-medium rounded-full whitespace-nowrap">
+              Most Popular
+            </span>
+          </div>
+
+          <div class="font-mono text-xs text-grov-accent uppercase tracking-wide mb-3">
+            Team
+          </div>
+          <div class="flex items-baseline gap-2 mb-1">
+            <span class="text-3xl font-bold text-grov-text price-monthly">$10</span>
+            <span class="text-3xl font-bold text-grov-text price-annual hidden">$8</span>
+            <span class="text-grov-text-muted text-sm">/seat/month</span>
+          </div>
+          <p class="text-xs text-grov-text-secondary mb-6">
+            1,000 injections/seat/month
+          </p>
+
+          <!-- Features -->
+          <ul class="space-y-3 mb-6 flex-1 text-sm">
+            <li class="flex items-start gap-2 text-grov-text-secondary">
+              <svg class="w-4 h-4 text-grov-accent flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+              </svg>
+              Everything in Pro
+            </li>
+            <li class="flex items-start gap-2 font-medium text-grov-accent">
+              <svg class="w-4 h-4 text-grov-accent flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+              2x more injections
+            </li>
+            <li class="flex items-start gap-2 text-grov-text-secondary">
+              <svg class="w-4 h-4 text-grov-accent flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+              </svg>
+              Advanced analytics
+            </li>
+            <li class="flex items-start gap-2 text-grov-text-secondary">
+              <svg class="w-4 h-4 text-grov-accent flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+              </svg>
+              Priority support
+            </li>
+          </ul>
+
+          <a href="https://app.grov.dev/login?plan=team" class="btn-primary w-full text-center text-sm py-2">
+            Start Trial
+          </a>
+        </div>
+
+        <!-- Enterprise Tier -->
+        <div class="card p-6 flex flex-col">
+          <div class="font-mono text-xs text-grov-text-muted uppercase tracking-wide mb-3">
+            Enterprise
+          </div>
+          <div class="flex items-baseline gap-2 mb-1">
+            <span class="text-3xl font-bold text-grov-text">Custom</span>
+          </div>
+          <p class="text-xs text-grov-text-secondary mb-6">
+            Unlimited injections
+          </p>
+
+          <!-- Features -->
+          <ul class="space-y-3 mb-6 flex-1 text-sm">
+            <li class="flex items-start gap-2 text-grov-text-secondary">
+              <svg class="w-4 h-4 text-grov-accent flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+              </svg>
+              Everything in Team
+            </li>
+            <li class="flex items-start gap-2 text-grov-text-secondary">
+              <svg class="w-4 h-4 text-grov-accent flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+              </svg>
+              Self-hosted option
+            </li>
+            <li class="flex items-start gap-2 text-grov-text-secondary">
+              <svg class="w-4 h-4 text-grov-accent flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+              </svg>
+              SSO & SAML
+            </li>
+            <li class="flex items-start gap-2 text-grov-text-secondary">
+              <svg class="w-4 h-4 text-grov-accent flex-shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7" />
+              </svg>
+              SLA & dedicated support
+            </li>
+          </ul>
+
+          <a href="mailto:stefvirgil2006@gmail.com" class="btn-secondary w-full text-center text-sm py-2">
+            Contact Sales
+          </a>
+        </div>
+      </div>
+
+      <!-- Value prop callout -->
+      <div class="bg-grov-surface border border-grov-border rounded-2xl p-8 text-center">
+        <div class="inline-flex items-center gap-3 mb-4">
+          <svg class="w-6 h-6 text-grov-accent" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+          </svg>
+          <span class="font-mono text-sm text-grov-accent">Why paid plans include API access</span>
+        </div>
+        <p class="text-grov-text-secondary max-w-2xl mx-auto">
+          Stop juggling API keys. With paid plans, you get full Claude API access included in your subscription.
+          Just install Grov and start building — no external keys, no extra costs, no hassle.
+        </p>
+      </div>
+
+      <!-- FAQ Link -->
+      <div class="text-center mt-12">
+        <p class="text-grov-text-secondary">
+          Have questions?
+          <a href="/faq" class="text-grov-accent hover:underline ml-1">
+            Check our FAQ
+          </a>
+        </p>
+      </div>
+    </div>
+  </main>
+  <Footer />
+
+  <script>
+    const toggle = document.getElementById('billing-toggle');
+    const toggleDot = document.getElementById('toggle-dot');
+    const monthlyLabel = document.getElementById('monthly-label');
+    const annualLabel = document.getElementById('annual-label');
+    const monthlyPrices = document.querySelectorAll('.price-monthly');
+    const annualPrices = document.querySelectorAll('.price-annual');
+    
+    let isAnnual = false;
+    
+    toggle?.addEventListener('click', () => {
+      isAnnual = !isAnnual;
+      
+      if (isAnnual) {
+        toggleDot?.classList.add('translate-x-7');
+        toggleDot?.classList.remove('bg-grov-text-muted');
+        toggleDot?.classList.add('bg-grov-accent');
+        monthlyPrices.forEach(el => el.classList.add('hidden'));
+        annualPrices.forEach(el => el.classList.remove('hidden'));
+        monthlyLabel?.classList.add('text-grov-text-muted');
+        monthlyLabel?.classList.remove('text-grov-text-secondary');
+        annualLabel?.classList.remove('text-grov-text-secondary');
+        annualLabel?.classList.add('text-grov-text');
+      } else {
+        toggleDot?.classList.remove('translate-x-7');
+        toggleDot?.classList.add('bg-grov-text-muted');
+        toggleDot?.classList.remove('bg-grov-accent');
+        monthlyPrices.forEach(el => el.classList.remove('hidden'));
+        annualPrices.forEach(el => el.classList.add('hidden'));
+        monthlyLabel?.classList.remove('text-grov-text-muted');
+        monthlyLabel?.classList.add('text-grov-text-secondary');
+        annualLabel?.classList.add('text-grov-text-secondary');
+        annualLabel?.classList.remove('text-grov-text');
+      }
+    });
+  </script>
+</Layout>

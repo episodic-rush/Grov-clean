@@ -1,0 +1,76 @@
+# Dependencies
+node_modules/
+package-lock.json
+
+# Build outputs
+dist/
+*.tsbuildinfo
+
+# Next.js
+dashboard/.next/
+dashboard/out/
+
+# Astro (landing page)
+landing/.astro/
+landing/dist/
+landing/src/env.d.ts
+
+# Shared package
+shared/dist/
+shared/src/**/*.js
+shared/src/**/*.d.ts
+shared/src/**/*.map
+
+# API
+api/dist/
+
+# Turbo
+.turbo/
+
+# Environment files
+.env
+.env.local
+.env.*.local
+dashboard/.env
+dashboard/.env.local
+api/.env
+api/.env.local
+
+# Logs
+*.log
+npm-debug.log*
+pnpm-debug.log*
+
+# OS
+.DS_Store
+Thumbs.db
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# Testing
+coverage/
+.nyc_output/
+
+# Misc
+*.tgz
+.vercel
+
+# Scripts (contain secrets)
+scripts/*.sh
+
+#Strix penetration tests
+strix_runs/
+
+#grov
+.grov
+
+# AI Agent Skills (local only)
+.cursor/
+.claude/
+.codex/
+.opencode/
+.agent/

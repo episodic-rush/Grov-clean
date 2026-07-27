@@ -1,0 +1,37 @@
+{
+  "name": "@grov/api",
+  "version": "0.0.1",
+  "private": true,
+  "description": "Grov API server",
+  "type": "module",
+  "main": "dist/server.js",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "build": "tsc",
+    "start": "node dist/server.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^0.32.1",
+    "@fastify/cors": "^11.0.0",
+    "@fastify/helmet": "^13.0.0",
+    "@fastify/rate-limit": "^10.3.0",
+    "@grov/shared": "workspace:*",
+    "@supabase/supabase-js": "^2.79.0",
+    "dotenv": "^16.4.5",
+    "fastify": "^5.6.2",
+    "jose": "^6.1.2",
+    "openai": "^4.70.0",
+    "pino": "^10.1.0",
+    "pino-pretty": "^13.1.2",
+    "stripe": "^17.4.0"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.1",
+    "tsx": "^4.19.0",
+    "typescript": "^5.7.2"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
